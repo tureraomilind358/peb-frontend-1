@@ -1,0 +1,132 @@
+<!-- =========================
+    REUSABLE FORM CARDS
+========================== -->
+
+<div class="form-wrapper">
+
+    <div class="form-card" *ngFor="let section of formSections">
+
+        <!-- ================= HEADER ================= -->
+
+        <div class="section-header">
+
+            <div class="title-left">
+
+                <app-icon [name]="section.icon">
+
+                </app-icon>
+
+                <h2>
+                    {{ section.title }}
+                </h2>
+
+            </div>
+
+        </div>
+
+        <!-- ================= FORM GRID ================= -->
+
+        <div class="form-grid">
+
+            <!-- ================= INPUT ================= -->
+
+            <ng-container *ngFor="let field of section.fields">
+
+                <!-- TEXT INPUT -->
+
+                <div class="field-wrapper" [class.full-width]="field.fullWidth">
+
+                    <app-input *ngIf="
+              field.type === 'text' ||
+              field.type === 'date' ||
+              field.type === 'datetime-local'
+            " [label]="
+              field.required
+                ? field.label + ' *'
+                : field.label
+            " [type]="field.type" [placeholder]="field.placeholder" [control]="
+              getControl(
+                section.id,
+                field.controlName
+              )
+            ">
+
+                    </app-input>
+
+                    <!-- ================= SELECT ================= -->
+
+                    <app-select *ngIf="field.type === 'select'" [label]="
+              field.required
+                ? field.label + ' *'
+                : field.label
+            " [options]="field.options" [control]="
+              getControl(
+                section.id,
+                field.controlName
+              )
+            ">
+
+                    </app-select>
+
+                    <!-- ================= TEXTAREA ================= -->
+
+                    <app-textarea *ngIf="field.type === 'textarea'" [label]="field.label"
+                        [placeholder]="field.placeholder" [rows]="field.rows" [control]="
+              getControl(
+                section.id,
+                field.controlName
+              )
+            ">
+
+                    </app-textarea>
+
+                    <!-- ================= FILE INPUT ================= -->
+
+                    <app-file-input *ngIf="field.type === 'file'" [label]="field.label" [accept]="field.accept"
+                        [control]="
+              getControl(
+                section.id,
+                field.controlName
+              )
+            ">
+
+                    </app-file-input>
+
+                    <!-- ================= RADIO ================= -->
+
+                    <div class="radio-wrapper" *ngIf="field.type === 'radio'">
+
+                        <label class="radio-label">
+
+                            {{ field.label }}
+
+                            <span *ngIf="field.required">
+                                *
+                            </span>
+
+                        </label>
+
+                        <app-radio [label]="field.label" [options]="field.options"
+                            [control]="getControl(section.id, field.controlName)">
+                        </app-radio>
+                    </div>
+
+                </div>
+
+            </ng-container>
+
+        </div>
+
+        <!-- ================= ADD BUTTON ================= -->
+
+        <div class="action-section" *ngIf="section.addButton">
+
+            <app-button [label]="section.addButtonText" color="secondary" icon="add" (onClick)="addSection(section)">
+
+            </app-button>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,39 @@
+  <app-card title="User Profile"
+  subtitle="Frontend Developer"
+  content="This is a reusable Angular Material card component."
+  buttonText="View More">
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <ng-container *ngFor="let field of formConfig">
+
+          <!-- Input -->
+          <app-input *ngIf="field.type" [label]="field.label" layout="column" [control]="getControl(field.key)" [placeholder]="field.placeholder" [type]="field.type">
+          </app-input>
+        </ng-container>
+
+        <!-- Row: remember me + forgot password -->
+        <div class="flex-row">
+          <label class="checkbox-container">
+            <input type="checkbox" checked> <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <!-- Sign in button -->
+          <app-button label="Login" color="primary" icon="login" (onClick)="submit()">
+          </app-button>
+        <!-- Divider -->
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <!-- SSO secondary button -->
+         <app-button label="Sign in with SSO" color="primary" icon="building" (onClick)="submit()">
+          </app-button>
+
+        <!-- Create account button below form (additional) -->
+        <div class="create-account-wrap">
+          <button type="button" class="create-account-link">Create account <app-icon name="arrow_forward"></app-icon> </button>
+        </div>
+      </form>
+    </app-card>
