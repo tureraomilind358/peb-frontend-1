@@ -1,0 +1,57 @@
+<div class="dashboard-container">
+
+    <div class="sidebar" style="height: 450px !important;">
+        <app-sidebar [menuItems]="sidebarMenus" (menuClick)="handleMenu($event)">
+        </app-sidebar>
+        <!-- LEFT SIDE: Branding / Marketing -->
+    </div>
+
+    <div class="content">
+        <div class="header">
+            <div *ngIf="!navItemShow" class="page-header">
+
+                <!-- LEFT -->
+
+                <div class="header-left">
+
+                    <div class="breadcrumb">
+                        List of Cases > View Case
+                    </div>
+
+                    <div class="case-info" *ngIf="navItemShow">
+
+                        <h2>{{caseData.caseId}}</h2>
+
+                        <span class="status-chip">
+                            In-Progress
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT -->
+
+                <div class="header-right">
+
+                    <app-button label="Close" color="secondary" (onClick)="backToCase()">
+                    </app-button>
+
+                    <app-button label="Save All Changes" icon="save" color="primary">
+                    </app-button>
+
+                </div>
+
+            </div>
+
+            <app-navbar *ngIf="navItemShow" [userName]="'Admin User'"
+                [placeholder]="'Universal Search (Patient, Case ID, Physician)...'"
+                (searchChange)="handleSearch($event)">
+            </app-navbar>
+        </div>
+        <div class="main">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+
+</div>

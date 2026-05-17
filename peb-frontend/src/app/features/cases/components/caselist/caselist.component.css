@@ -1,0 +1,234 @@
+.container {
+  padding: 20px;
+  background: #f9fafb;
+}
+
+/* HEADER */
+.header h2 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.top-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabs span {
+  margin-right: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.tabs .active {
+  color: #0f766e;
+  border-bottom: 2px solid #0f766e;
+  padding-bottom: 5px;
+}
+
+/* BUTTON */
+.new-case-btn {
+  background: #0f766e;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* FILTER */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.case-count {
+  color: #6b7280;
+}
+
+/* GRID */
+.custom-grid {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+
+.name {
+  font-weight: 600;
+}
+
+.dob {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* CASE LINK */
+.case-link {
+  color: #6d28d9;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* TIME */
+.time {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* INSURANCE */
+.insurance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #2563eb;
+  border-radius: 50%;
+}
+
+/* STATUS */
+.status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status.yellow {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status.gray {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.status.green {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.ag-cell {
+  display: flex;
+  align-items: center;
+  overflow: visible !important;
+}
+
+.patient-cell,
+.timeline-wrapper {
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ag-theme-alpine .patient-cell {
+  display: flex;              /* ❗ MISSING */
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+/* FIX avatar */
+.ag-theme-alpine .patient-cell .avatar {
+  width: 40px !important;     /* 100px is too big for row */
+  height: 40px !important;
+  border-radius: 50% !important;
+  object-fit: cover;          /* ❗ IMPORTANT */
+  display: block;             /* ❗ FIX */
+}
+
+.patient-dob,
+.timeline-date {
+  margin-top: 4px;
+}
+
+.ag-row {
+  height: 90px !important;
+}
+.ag-cell {
+  display: flex;
+}
+
+
+
+
+
+
+
+.cancel-banner {
+  margin: 24px;
+  background: #fef2f2;
+  border-left: 4px solid #dc2626;
+  padding: 18px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.badge {
+  background: #fecaca;
+  color: #991b1b;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.banner-text {
+  color: #991b1b;
+  line-height: 1.7;
+}
+
+.action-section {
+  padding: 0 24px 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 32px;
+  padding: 0 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tab {
+  padding: 18px 0;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: #007c89;
+  border-bottom: 3px solid #007c89;
+}
+
+.summary-grid {
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+
+.info-item label {
+  display: block;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.info-item h4 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}

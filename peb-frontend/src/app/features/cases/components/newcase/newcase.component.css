@@ -1,0 +1,159 @@
+/* =========================
+    PAGE
+========================== */
+
+.form-wrapper {
+  padding: 24px;
+  background: #f4f7fb;
+}
+
+/* =========================
+    CARD
+========================== */
+
+.form-card {
+
+  background: #ffffff;
+
+  border-radius: 24px;
+
+  border: 1px solid #e4eaf1;
+
+  overflow: hidden;
+
+  margin-bottom: 24px;
+
+  box-shadow:
+    0 2px 10px rgba(15, 23, 42, 0.04);
+
+}
+
+/* =========================
+    HEADER
+========================== */
+
+.section-header {
+
+  height: 72px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 28px;
+
+  border-bottom: 1px solid #edf2f7;
+
+}
+
+.title-left {
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+}
+
+.title-left mat-icon {
+
+  color: #007c89;
+
+}
+
+.title-left h2 {
+
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  color: #183153;
+
+}
+
+/* =========================
+    GRID
+========================== */
+
+.form-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 22px;
+
+  padding: 28px;
+
+}
+
+.field-wrapper.full-width {
+
+  grid-column: 1 / -1;
+
+}
+
+/* =========================
+    RADIO
+========================== */
+
+.radio-wrapper {
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+.radio-label {
+
+  font-size: 13px;
+  font-weight: 600;
+
+  margin-bottom: 10px;
+
+  color: #183153;
+
+}
+
+.radio-group {
+
+  display: flex;
+  gap: 18px;
+
+}
+
+/* =========================
+    ACTION
+========================== */
+
+.action-section {
+
+  padding:
+    0 28px 28px 28px;
+
+}
+
+/* =========================
+    RESPONSIVE
+========================== */
+
+@media screen and (max-width: 1200px) {
+
+  .form-grid {
+
+    grid-template-columns:
+      repeat(2, 1fr);
+
+  }
+
+}
+
+@media screen and (max-width: 768px) {
+
+  .form-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+}

@@ -1,0 +1,174 @@
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h2>LIST OF CURRENT CASES</h2>
+
+        <div class="top-actions">
+            <div class="tabs">
+                <span class="active">Active Cases (Current)</span>
+                <span>Completed</span>
+            </div>
+
+            <app-button label="NEW CASE" icon="add" (onClick)="moveToNewCase()"></app-button>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <app-select [control]="statusControl" [options]="statusOptions" placeholder="Advanced Filters (Multi-select)"
+            (valueChange)="onStatusChange($event)">
+        </app-select>
+        <span class="case-count">Showing 1-3 of 2,450 cases</span>
+    </div>
+
+    <app-table [rowData]="filteredData" [columnDefs]="columnDefs" [pagination]="true" [paginationPageSize]="10"
+        rowSelection="single" (cellClicked)="onCellClicked($event)" (rowClicked)="onRowClicked($event)">
+    </app-table>
+
+</div>
+
+<app-modal [isOpen]="isCaseReviewOpen" [title]="'Case Review'" [showFooter]="false"
+    (closeModal)="isCaseReviewOpen = false" (confirmAction)="isCaseReviewOpen = false">
+
+    <!-- Modal Content -->
+    <div class="cancel-banner">
+
+        <span class="badge">
+            CANCELED
+        </span>
+
+        <div class="banner-text">
+            <strong>Reason:</strong>
+            This issue is related to the cancel case functionality and appears to be the same as an already existing
+            ticket logged earlier.
+        </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+
+    <div class="action-section">
+
+        <app-button icon="download" label="Downloade" color="primary">
+            Download
+        </app-button>
+
+        <app-button icon="print" label="Print" color="accent">
+            Print
+        </app-button>
+
+        <app-button icon="check" label="Complete Case" color="primary">
+            Complete Case
+        </app-button>
+
+        <app-button icon="visibility" label="View Full Case" color="primary" (click)="viewCase()">
+            View Full Case
+        </app-button>
+
+    </div>
+
+    <!-- TABS -->
+
+    <div class="tabs">
+
+        <div class="tab active">
+            Case Summary
+        </div>
+
+        <div class="tab">
+            Messages
+        </div>
+
+        <div class="tab">
+            Upload Clinicals
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="summary-grid">
+
+        <!-- ROW 1 -->
+
+        <div class="info-item">
+            <label>PATIENT NAME</label>
+            <p>{{ selectedCase?.patientName }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>PHYSICIAN NAME</label>
+            <p>{{ selectedCase?.physician }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>TRANSACTION ID</label>
+            <p>{{ selectedCase?.transactionId }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>PRODUCT TYPE</label>
+            <p>{{ selectedCase?.productType }}</p>
+        </div>
+
+        <!-- ROW 2 -->
+
+        <div class="info-item">
+            <label>SERVICE START DATE</label>
+            <p>{{ selectedCase?.serviceStartDate }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>CREATED ON</label>
+            <p>{{ selectedCase?.createdOn }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>DATE OF BIRTH</label>
+            <p>{{ selectedCase?.dob }}</p>
+        </div>
+
+        <div class="info-item">
+            <label>CASE ID</label>
+            <p>{{ selectedCase?.caseId }}</p>
+        </div>
+
+    </div>
+
+    <!-- ACTIVE REQUEST -->
+
+    <div class="active-requests">
+
+        <h3>Active Requests</h3>
+
+        <div class="request-divider"></div>
+
+        <div class="summary-grid">
+
+            <div class="info-item">
+                <label>PAYER NAME</label>
+                <p>{{ selectedCase?.payerName }}</p>
+            </div>
+
+            <div class="info-item">
+                <label>PAYER TYPE</label>
+                <p>{{ selectedCase?.payerType }}</p>
+            </div>
+
+        </div>
+
+        <div class="request-box">
+
+            <app-icon name="science"></app-icon>
+            <span>
+                {{ selectedCase?.requestType }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+</app-modal>

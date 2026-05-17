@@ -1,0 +1,71 @@
+<!-- IMPORTANT STRUCTURE -->
+
+<div class="case-page">
+
+
+  <!-- BODY -->
+  <div class="case-layout">
+
+    <!-- CONTENT -->
+    <div class="content-area">
+
+      <app-card *ngFor="let section of caseSections; let i = index; trackBy: trackBySection
+      " [title]="section.title.toUpperCase()" [icon]="getMaterialIcon(section.id)">
+
+        <!-- FORM GRID -->
+
+        <div class="form-grid" *ngIf="section.fields" [style.gridTemplateColumns]="section.gridStyle">
+
+          <app-input *ngFor="let field of section.fields" [label]="field.label" [placeholder]="field.value"
+            [control]="getControl(section.id, field.label)">
+          </app-input>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <div class="action-wrapper" *ngIf="section.buttonText">
+
+          <app-button [label]="section.buttonText" color="primary" (onClick)="addNewSection(i)">
+
+          </app-button>
+
+        </div>
+
+        <!-- FILE SECTION -->
+
+        <div class="file-section" *ngIf="section.file">
+
+          <app-file-input label="Upload Clinical File" accept=".pdf,.doc,.docx,.png,.jpg"
+            [control]="getFileControl(section.file.controlName)">
+          </app-file-input>
+          <span>{{section.uploadText}}</span>
+
+        </div>
+
+        <div class="form-wrapper" *ngIf="section.form">
+
+          <app-button *ngFor="let form of section.form" [label]="form.buttonText" color="primary">
+
+          </app-button>
+
+        </div>
+
+      </app-card>
+
+      <app-card title="Forms Actions" icon="settings">
+
+        <div class="form-wrapper">
+
+          <app-button [label]="'Close'" icon="close" color="primary" (onClick)="backToCase()"></app-button>
+          <app-button [label]="'Save All Changes'" icon="close" color="primary"></app-button>
+
+        </div>
+
+      </app-card>
+
+    </div>
+
+  </div>
+
+</div>
